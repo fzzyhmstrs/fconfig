@@ -50,7 +50,7 @@ class OnClickTextFieldWidget(private val textSupplier: Supplier<String>, private
     }
 
     override fun renderCustom(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, deltaTicks: Float) {
-        context.drawNineSlice(textures.get(this.active, this.isHoveredOrFocused), x, y, width, height, alpha)
+        context.drawNineSlice(textures.get(this.active, this.isHighlighted), x, y, width, height, alpha)
     }
 
     override fun onPress(event: CustomWidget.MouseEvent): Boolean {

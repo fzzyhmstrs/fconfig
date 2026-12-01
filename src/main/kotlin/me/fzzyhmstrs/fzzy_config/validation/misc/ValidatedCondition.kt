@@ -464,11 +464,11 @@ open class ValidatedCondition<T> internal constructor(delegate: ValidatedField<T
                 super.isHovered()
         }
 
-        override fun isHoveredOrFocused(): Boolean {
+        override fun isHighlighted(): Boolean {
             return if (active)
-                delegateWidget.isHoveredOrFocused
+                delegateWidget.isHighlighted
             else
-                super.isHoveredOrFocused
+                super.isHighlighted()
         }
 
         override fun narrationPriority(): NarratableEntry.NarrationPriority {

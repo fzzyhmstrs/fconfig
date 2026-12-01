@@ -84,7 +84,7 @@ open class CustomPressableWidget(x: Int, y: Int, width: Int, height: Int, messag
      * @since 0.6.0
      */
     open fun renderBackground(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {
-        context.drawNineSlice(textures.get(active, this.isHoveredOrFocused), x, y, width, height, this.alpha)
+        context.drawNineSlice(textures.get(active, this.isHighlighted), x, y, width, height, this.alpha)
     }
 
     override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
