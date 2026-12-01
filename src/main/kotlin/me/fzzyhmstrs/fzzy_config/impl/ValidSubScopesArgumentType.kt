@@ -16,7 +16,7 @@ import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import me.fzzyhmstrs.fzzy_config.registry.ClientConfigRegistry
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 
 //client
@@ -29,7 +29,7 @@ internal class ValidSubScopesArgumentType: ArgumentType<String> {
         builder: SuggestionsBuilder
     ): CompletableFuture<Suggestions> {
         val parentScope = try { ValidScopesArgumentType.getValidScope(context, "base_scope") ?: "" } catch (e: Throwable) { "" }
-        return SharedSuggestionProvider.suggest(ClientConfigRegistry.getSubScreenScopes(parentScope), builder)
+        return SuggestionContext.suggest(ClientConfigRegistry.getSubScreenScopes(parentScope), builder)
     }
     override fun getExamples(): MutableCollection<String> {
         return mutableSetOf("my_config", "item_config", "items")
