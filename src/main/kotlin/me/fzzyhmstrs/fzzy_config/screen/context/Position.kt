@@ -44,8 +44,8 @@ data class Position(val contextInput: ContextInput,
          */
         fun fromWidget(widget: LayoutElement, contextInput: ContextInput = ContextInput.KEYBOARD): Position {
             val client = Minecraft.getInstance()
-            val mX = client.mouseHandler.xpos() * client.window.guiScaledWidth / client.window.screenWidth
-            val mY = client.mouseHandler.ypos() * client.window.guiScaledHeight / client.window.screenHeight
+            val mX = client.mouseHandler.getScaledXPos(client.window)
+            val mY = client.mouseHandler.getScaledYPos(client.window)
             return Position(contextInput,
                 mX.toInt(), mY.toInt(),
                 widget.x, widget.y,
