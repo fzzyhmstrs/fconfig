@@ -570,5 +570,10 @@ internal class ConfigScreen(
         builder.add(ContextResultBuilder.CONFIG, ContextType.FIND, find)
     }
 
+    companion object {
+        // TODO(ender) Should these references be stored here?
+        val INWORLD_HEADER_SEPARATOR: Identifier = Identifier.withDefaultNamespace("textures/gui/inworld_header_separator.png");
+        val INWORLD_FOOTER_SEPARATOR: Identifier = Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png");
+    }
 
 }
