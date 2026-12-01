@@ -46,7 +46,6 @@ import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.components.events.GuiEventListener
 import net.minecraft.client.gui.narration.NarratableEntry
 import net.minecraft.client.gui.navigation.ScreenRectangle
-import net.minecraft.util.Mth
 import org.jetbrains.annotations.ApiStatus.Internal
 import java.util.*
 import java.util.function.*
@@ -1112,7 +1111,7 @@ class DynamicListWidget(
             if (navigation is ArrowNavigation) {
                 val i = if(navigation.direction().isPositive) 1 else -1
 
-                val j = Mth.clamp(i + selectableChildren().indexOf(this.focused), 0, selectableChildren().size - 1)
+                val j = Math.clamp((i + selectableChildren().indexOf(this.focused)).toLong(), 0, selectableChildren().size - 1)
 
                 var k = j
                 while (k >= 0 && k < selectableChildren().size) {

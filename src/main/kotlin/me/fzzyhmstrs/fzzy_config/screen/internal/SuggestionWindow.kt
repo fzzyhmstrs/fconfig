@@ -19,7 +19,6 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import net.minecraft.util.CommonColors
-import net.minecraft.util.Mth
 import java.util.function.Consumer
 import kotlin.math.max
 import kotlin.math.min
@@ -108,7 +107,7 @@ class SuggestionWindow(
                 -1
             }
         }
-        index = Mth.clamp(index + d, 0, max(suggestions.size - suggestionSize, 0))
+        index = Math.clamp((index + d).toLong(), 0, max(suggestions.size - suggestionSize, 0))
         return true
     }
 
@@ -127,7 +126,7 @@ class SuggestionWindow(
                 if (selection == -1) {
                     selection = if (up) -1 else suggestions.lastIndex + 1
                 }
-                select(Mth.clamp(selection + d, 0, suggestions.lastIndex))
+                select(Math.clamp((selection + d).toLong(), 0, suggestions.lastIndex))
                 if (selection < index)
                     index = selection
                 if (selection > index + suggestionSize - 1)
@@ -142,7 +141,7 @@ class SuggestionWindow(
                 if (selection == -1) {
                     selection = if (up) suggestions.lastIndex + 1 else -1
                 }
-                select(Mth.clamp(selection + d, 0, suggestions.lastIndex))
+                select(Math.clamp((selection + d).toLong(), 0, suggestions.lastIndex))
                 if (selection < index)
                     index = selection
                 if (selection > index + suggestionSize - 1)
