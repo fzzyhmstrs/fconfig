@@ -56,7 +56,7 @@ open class ValidationBackedTextFieldWidget(width: Int, height: Int, protected va
         return System.currentTimeMillis() - lastChangedTime <= 350L
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
         val testValue = wrappedValue.get()
         if (cachedWrappedValue != testValue) {
             this.storedValue = testValue
@@ -69,7 +69,7 @@ open class ValidationBackedTextFieldWidget(width: Int, height: Int, protected va
                 cachedWrappedValue = storedValue
             }
         }
-        super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+        super.extractWidgetRenderState(context)
         val id = if(isValid) {
             if (ongoingChanges())
                 TextureIds.ENTRY_ONGOING

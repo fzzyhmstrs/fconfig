@@ -150,20 +150,14 @@ internal class MapListWidget<K, V>(
             return super.mouseReleased(click)
         }
 
-        override fun extractContent(
-            context: GuiGraphicsExtractor,
-            mouseX: Int,
-            mouseY: Int,
-            hovered: Boolean,
-            tickDelta: Float
-        ) {
+        override fun extractContent(context: GuiGraphicsExtractor, hovered: Boolean) {
             keyWidget.setPosition(x, y)
-            keyWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            keyWidget.extractRenderState(context)
             context.text(parent.minecraft.font, TextureIds.MAP_ARROW, x + 115, y + 5, CommonColors.WHITE)
             valueWidget.setPosition(x+124, y)
-            valueWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            valueWidget.extractRenderState(context)
             deleteWidget.setPosition(x+238, y)
-            deleteWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            deleteWidget.extractRenderState(context)
         }
     }
 
@@ -192,15 +186,9 @@ internal class MapListWidget<K, V>(
             return mutableListOf(addWidget)
         }
 
-        override fun extractContent(
-            context: GuiGraphicsExtractor,
-            mouseX: Int,
-            mouseY: Int,
-            hovered: Boolean,
-            tickDelta: Float
-        ) {
+        override fun extractContent(context: GuiGraphicsExtractor, hovered: Boolean) {
             addWidget.setPosition(x+238, y)
-            addWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            addWidget.extractRenderState(context)
         }
     }
 

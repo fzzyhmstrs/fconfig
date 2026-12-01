@@ -65,9 +65,9 @@ internal class SearchMenuEntry(parentElement: DynamicListWidget, scope: String, 
 
     override fun renderEntry(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, hovered: Boolean, focused: Boolean, delta: Float) {
         widget.setPosition(x + width - 110, y)
-        widget.extractRenderState(context, mouseX, mouseY, delta)
+        widget.extractRenderState(context)
         description.setRectangle(width - 120, 0, x, y + 10)
-        description.extractRenderState(context, mouseX, mouseY, delta)
+        description.extractRenderState(context)
         context.text(Minecraft.getInstance().font, this.texts.name, x, y, if (hovered || focused) -171 else -1)
     }
 

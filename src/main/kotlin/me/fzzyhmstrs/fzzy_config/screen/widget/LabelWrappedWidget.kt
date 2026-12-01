@@ -41,8 +41,8 @@ import net.minecraft.network.chat.Component
 class LabelWrappedWidget(private val child: AbstractWidget, private val label: Component, private val showLabel: Boolean = true)
     : AbstractWidget(child.x, child.y, child.width, child.height, label), TooltipChild {
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        child.extractRenderState(context, mouseX, mouseY, delta)
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        child.extractRenderState(context)
         if (showLabel) {
             context.text(Minecraft.getInstance().font, label.visualOrderText, x, y + getHeight() - 9, -1)
         }

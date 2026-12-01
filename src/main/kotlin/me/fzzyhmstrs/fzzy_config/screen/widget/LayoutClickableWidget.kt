@@ -134,11 +134,11 @@ class LayoutClickableWidget(x: Int, y: Int, width: Int, height: Int, private val
     }
 
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
         for (d in drawables) {
-            d.extractRenderState(context, mouseX, mouseY, delta)
+            d.extractRenderState(context)
         }
-        //renderCustom(context, mouseX, mouseY, delta)
+        //renderCustom(context)
     }
 
     override fun onClick(click: MouseButtonEvent, doubled: Boolean) {

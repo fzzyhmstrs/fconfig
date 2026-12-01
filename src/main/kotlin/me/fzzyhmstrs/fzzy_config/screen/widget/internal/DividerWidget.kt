@@ -57,7 +57,7 @@ internal class DividerWidget(width: Int): LayoutElement, Renderable, Scalable {
     override fun visitWidgets(consumer: Consumer<AbstractWidget>) {
     }
 
-    override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractRenderState(context: GuiGraphicsExtractor) {
         context.drawNineSlice(DIVIDER, xx, yy - 3, ww, hh + 6)
     }
 

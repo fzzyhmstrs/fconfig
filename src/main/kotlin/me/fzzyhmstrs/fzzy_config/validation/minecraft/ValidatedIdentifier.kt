@@ -1108,7 +1108,7 @@ open class ValidatedIdentifier @JvmOverloads constructor(defaultValue: Identifie
             }
         }
 
-        override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
             val testValue = validatedIdentifier.get()
             if (cachedWrappedValue != testValue || needsUpdating) {
                 needsUpdating = false
@@ -1120,7 +1120,7 @@ open class ValidatedIdentifier @JvmOverloads constructor(defaultValue: Identifie
                 if (lastChangedTime != 0L && !ongoingChanges() && isValid)
                     validatedIdentifier.accept(storedValue)
             }
-            super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+            super.extractWidgetRenderState(context)
             if(isValid) {
                 if (ongoingChanges())
                     context.drawTex(TextureIds.ENTRY_ONGOING, x + width - 20, y, 20, 20)

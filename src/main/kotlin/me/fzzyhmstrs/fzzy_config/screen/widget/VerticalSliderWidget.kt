@@ -71,7 +71,7 @@ class VerticalSliderWidget(private val wrappedValue: Supplier<Double>, x: Int, y
             HANDLE
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
         if (wrappedValue.get() != value) {
             value = wrappedValue.get()
         }

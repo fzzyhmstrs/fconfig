@@ -37,8 +37,8 @@ internal class NavigableTextFieldWidget(private val textRenderer: Font, width: I
         return super.keyPressed(input)
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        super.extractWidgetRenderState(context)
         if (this.value.isEmpty() && !this.isFocused) {
             val k = if (this.isBordered) this.x + 4 else this.x
             val l = if (this.isBordered) this.y + (this.height - 8) / 2 else this.y
