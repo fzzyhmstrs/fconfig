@@ -1005,7 +1005,7 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
 
         override fun renderBackground(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {
             context.fill(x + 1, y + 1, x + 11, y + 11, preset.color)
-            context.drawTex(textures.get(true, this.isHoveredOrFocused), x, y, 16, 16, this.alpha)
+            context.drawTex(textures.get(true, this.isHighlighted), x, y, 16, 16, this.alpha)
         }
     }
 
@@ -1029,8 +1029,9 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
             return message.copy()
         }
 
-        override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-            context.drawTex(if (isHoveredOrFocused) BORDER_HIGHLIGHTED else BORDER, x, y, getWidth(), getHeight())
+        override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+
+            context.drawTex(if (isHighlighted) BORDER_HIGHLIGHTED else BORDER, x, y, getWidth(), getHeight())
             if (mutableColor.s == 1f) {
                 context.drawTex(CENTER, x+4, y+4, 52, 60, (mutableColor.a / 255f))
             } else {

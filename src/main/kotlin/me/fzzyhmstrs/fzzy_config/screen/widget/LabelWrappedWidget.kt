@@ -84,8 +84,8 @@ class LabelWrappedWidget(private val child: AbstractWidget, private val label: C
         return child.isHovered
     }
 
-    override fun isHoveredOrFocused(): Boolean {
-        return child.isHoveredOrFocused
+    override fun isHighlighted(): Boolean {
+        return child.isHighlighted
     }
 
     override fun narrationPriority(): NarratableEntry.NarrationPriority {

@@ -90,8 +90,8 @@ internal class SidebarEntry(parentElement: DynamicListWidget, scope: String, tex
         }
 
         override fun renderBackground(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {
-            val offset = if (isHoveredOrFocused) 2 else 0
-            icon.decorated.renderDecoration(context, x + offset + icon.offsetX + layer * 4, y + icon.offsetY, delta, this.active, this.isHoveredOrFocused)
+            val offset = if (isHighlighted) 2 else 0
+            icon.decorated.renderDecoration(context, x + offset + icon.offsetX + layer * 4, y + icon.offsetY, delta, this.active, this.isHighlighted)
             context.text(Minecraft.getInstance().font, texts.name, x + offset + layer * 4 + 18, y + 3, -1)
         }
 

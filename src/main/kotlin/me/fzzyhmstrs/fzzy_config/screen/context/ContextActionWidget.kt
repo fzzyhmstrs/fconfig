@@ -48,7 +48,7 @@ internal class ContextActionWidget(
     ) {
         if (action.icon != null) {
             super.renderCustom(context, x + 12, y, width - 12, height, mouseX, mouseY, delta)
-            action.icon.renderDecoration(context, x + 1, y + 2, delta, this.active, this.isHoveredOrFocused)
+            action.icon.renderDecoration(context, x + 1, y + 2, delta, this.active, this.isHighlighted)
         } else {
             super.renderCustom(context, x + 12, y, width - 12, height, mouseX, mouseY, delta)
         }
