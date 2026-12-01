@@ -28,6 +28,9 @@ import me.fzzyhmstrs.fzzy_config.util.FcText.capital
 import me.fzzyhmstrs.fzzy_config.util.FcText.lit
 import me.fzzyhmstrs.fzzy_config.util.FcText.translate
 import me.fzzyhmstrs.fzzy_config.util.PortingUtils
+import me.fzzyhmstrs.fzzy_config.util.PortingUtils.fireworkColor
+import me.fzzyhmstrs.fzzy_config.util.PortingUtils.textColor
+import me.fzzyhmstrs.fzzy_config.util.PortingUtils.textureDiffuseColor
 import me.fzzyhmstrs.fzzy_config.util.RenderUtil.drawTex
 import me.fzzyhmstrs.fzzy_config.util.ValidationResult
 import me.fzzyhmstrs.fzzy_config.util.ValidationResult.Companion.bimap
