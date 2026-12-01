@@ -293,11 +293,11 @@ class DynamicListWidget(
             null
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        super.extractWidgetRenderState(context)
         context.enableScissor(0, this.top, Minecraft.getInstance().gui.screen()?.width ?: 320, this.bottom)
         for (entry in inFrameEntries()) {
-            entry.renderExtras(context, mouseX, mouseY, delta)
+            entry.renderExtras(context, context.mouseX(), context.mouseY(), context.partialTicks())
         }
         context.disableScissor()
     }

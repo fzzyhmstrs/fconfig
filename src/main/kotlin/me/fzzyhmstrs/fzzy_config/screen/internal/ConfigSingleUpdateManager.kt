@@ -269,9 +269,9 @@ internal class ConfigSingleUpdateManager(private val configSet: ConfigSet, priva
             }
             context.text(Minecraft.getInstance().font, texts.name, x, y + 5, -1)
             acceptForwardWidget.setPosition(x + 126, y)
-            acceptForwardWidget.extractRenderState(context, mouseX, mouseY, delta)
+            acceptForwardWidget.extractRenderState(context)
             denyForwardWidget.setPosition(x + 150, y)
-            denyForwardWidget.extractRenderState(context, mouseX, mouseY, delta)
+            denyForwardWidget.extractRenderState(context)
         }
 
         override fun appendNarrations(builder: NarrationElementOutput) {

@@ -48,7 +48,7 @@ internal class SidebarEntry(parentElement: DynamicListWidget, scope: String, tex
         } else {
             widget.setPosition(x, y)
         }
-        widget.extractRenderState(context, mouseX, mouseY, delta)
+        widget.extractRenderState(context)
     }
 
     override fun renderBorder(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, hovered: Boolean, focused: Boolean, delta: Float) {

@@ -144,7 +144,7 @@ class ConfigEntry(parentElement: DynamicListWidget, content: ContentBuilder.Buil
 
     override fun renderEntry(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, hovered: Boolean, focused: Boolean, delta: Float) {
         for (drawable in drawables) {
-            drawable.extractRenderState(context, mouseX, mouseY, delta)
+            drawable.extractRenderState(context)
         }
         val keyboardFocused = focused && Minecraft.getInstance().lastInputType.isKeyboard
 
@@ -199,7 +199,7 @@ class ConfigEntry(parentElement: DynamicListWidget, content: ContentBuilder.Buil
             for (action in actions) {
                 action.x = x + offset
                 action.y = (layout.getElement("title")?.getTop() ?: y)
-                action.extractRenderState(context, mouseX, mouseY, delta)
+                action.extractRenderState(context)
                 offset -= offsetIncrement
             }
         }
@@ -557,7 +557,7 @@ class ConfigEntry(parentElement: DynamicListWidget, content: ContentBuilder.Buil
         /**
          * @suppress
          */
-        override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        override fun extractRenderState(context: GuiGraphicsExtractor) {
             context.drawTex(action.sprite, x, y, 20, 20)
         }
 
@@ -601,7 +601,7 @@ class ConfigEntry(parentElement: DynamicListWidget, content: ContentBuilder.Buil
         override fun visitWidgets(consumer: Consumer<AbstractWidget>) {
         }
 
-        override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        override fun extractRenderState(context: GuiGraphicsExtractor) {
             val p = this@ConfigEntry.parentElement.verticalPadding
             if (end) {
                 context.fill(x, y - p, x + 1, y + height - 1, -1)

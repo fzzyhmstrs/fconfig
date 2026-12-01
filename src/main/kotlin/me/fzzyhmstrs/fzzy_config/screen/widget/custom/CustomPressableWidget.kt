@@ -86,9 +86,9 @@ open class CustomPressableWidget(x: Int, y: Int, width: Int, height: Int, messag
         context.drawNineSlice(textures.get(active, this.isHighlighted), x, y, width, height, this.alpha)
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        renderBackground(context, x, y, width, height, mouseX, mouseY, delta)
-        renderCustom(context, x, y, width, height, mouseX, mouseY, delta)
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        renderBackground(context, x, y, width, height, context.mouseX(), context.mouseY(), context.partialTicks())
+        renderCustom(context, x, y, width, height, context.mouseX(), context.mouseY(), context.partialTicks())
     }
 
     /**

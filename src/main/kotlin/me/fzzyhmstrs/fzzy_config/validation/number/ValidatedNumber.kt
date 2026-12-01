@@ -359,7 +359,7 @@ sealed class ValidatedNumber<T>(defaultValue: T, protected val minValue: T, prot
                 HANDLE_TEXTURE
         }
 
-        override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
             val testValue = wrappedValue.get()
             if (cachedWrappedValue != testValue) {
                 this.value = testValue

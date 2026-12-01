@@ -159,9 +159,9 @@ interface PopupController: LastSelectable {
                     blurBackground(context)
                 }
                 if (index == popupWidgets.lastIndex)
-                    popup.extractRenderState(context, mouseX, mouseY, delta)
+                    popup.extractRenderState(context)
                 else
-                    popup.extractRenderState(context, 0, 0, delta)
+                    context.extractWithoutMouse { popup.extractRenderState(context) }
             }
         }
         suggestionWindow?.render(context, mouseX, mouseY, delta)

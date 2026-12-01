@@ -1032,7 +1032,6 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
         }
 
         override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
-
             context.drawTex(if (isHighlighted) BORDER_HIGHLIGHTED else BORDER, x, y, getWidth(), getHeight())
             if (mutableColor.s == 1f) {
                 context.drawTex(CENTER, x+4, y+4, 52, 60, (mutableColor.a / 255f))

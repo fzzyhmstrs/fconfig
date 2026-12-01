@@ -380,13 +380,13 @@ open class ValidatedCondition<T> internal constructor(delegate: ValidatedField<T
             this.activeSupplier = activeSupplier
         }
 
-        override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
             this.active = activeSupplier.get()
             if (active) {
-                delegateWidget.extractRenderState(context, mouseX, mouseY, delta)
+                delegateWidget.extractRenderState(context)
             } else {
                 super.setTooltip(makeTooltip())
-                super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+                super.extractWidgetRenderState(context)
             }
         }
 

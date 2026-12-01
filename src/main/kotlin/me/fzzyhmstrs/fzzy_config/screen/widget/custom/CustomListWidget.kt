@@ -169,14 +169,16 @@ abstract class CustomListWidget<E: CustomListWidget.Entry<*>>(protected val clie
         return selectableEntries()
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        val mouseX = context.mouseX()
+        val mouseY = context.mouseY()
         this.hoveredElement = if (isMouseOver(mouseX.toDouble(), mouseY.toDouble()))
             inFrameEntries().firstOrNull { it.isMouseOver(mouseX.toDouble(), mouseY.toDouble()) }
         else
             null
         context.enableScissor(this.x, this.y, this.right, this.bottom)
         for (entry in inFrameEntries()) {
-            entry.render(context, mouseX, mouseY, delta)
+            entry.render(context, mouseX, mouseY, context.partialTicks())
         }
 
         //context.disableScissor()
