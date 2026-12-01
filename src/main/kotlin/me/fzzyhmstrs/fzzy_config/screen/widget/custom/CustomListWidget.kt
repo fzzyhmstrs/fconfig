@@ -430,10 +430,10 @@ abstract class CustomListWidget<E: CustomListWidget.Entry<*>>(protected val clie
         if (event.x() >= (right - scrollWidth) && (event.x() < right)) {
             dragging = true
             if (scrollButtonType.get().mouseOverUp(event.y(), y, bottom)) {
-                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f))
+                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK))
                 return handleScrollByBar(50)
             } else if (scrollButtonType.get().mouseOverDown(event.y(), y, bottom)) {
-                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f))
+                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK))
                 return handleScrollByBar(-50)
             } else {
                 val jump = jumpScrollBarToMouse(event.y(), event.button())

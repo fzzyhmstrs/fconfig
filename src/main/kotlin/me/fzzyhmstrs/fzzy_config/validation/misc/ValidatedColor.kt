@@ -1058,7 +1058,7 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
 
         override fun onMouseRelease(event: CustomWidget.MouseEvent): Boolean {
             if (mouseHasBeenClicked)
-                Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f))
+                Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK))
             return true
         }
 
