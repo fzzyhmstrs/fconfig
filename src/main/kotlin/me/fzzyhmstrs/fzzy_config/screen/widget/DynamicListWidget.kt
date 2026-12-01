@@ -1165,7 +1165,7 @@ class DynamicListWidget(
         override fun appendNarrations(builder: NarrationElementOutput) {
             appendTitleNarrations(builder)
             val list: List<NarratableEntry> = this.selectableChildren()
-            val selectedElementNarrationData = Screen.findNarratableWidget(list, this.focusedSelectable)
+            val selectedElementNarrationData = Screen.findNarratableWidget(list, this.focusedSelectable, builder.narrationTrigger())
             if (selectedElementNarrationData != null) {
                 if (selectedElementNarrationData.priority.isTerminal) {
                     this.focusedSelectable = selectedElementNarrationData.entry

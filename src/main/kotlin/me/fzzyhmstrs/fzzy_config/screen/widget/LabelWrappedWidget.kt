@@ -20,8 +20,8 @@ import net.minecraft.client.gui.navigation.FocusNavigationEvent
 import net.minecraft.client.gui.ComponentPath
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.narration.NarratedElementType
-import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.components.AbstractWidget
+import net.minecraft.client.gui.narration.NarrationTrigger
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.network.chat.Component
@@ -88,8 +88,8 @@ class LabelWrappedWidget(private val child: AbstractWidget, private val label: C
         return child.isHighlighted
     }
 
-    override fun narrationPriority(): NarratableEntry.NarrationPriority {
-        return child.narrationPriority()
+    override fun narrationPriority(narrationTrigger: NarrationTrigger): NarratableEntry.NarrationPriority {
+        return child.narrationPriority(narrationTrigger)
     }
 
     override fun isMouseOver(mouseX: Double, mouseY: Double): Boolean {

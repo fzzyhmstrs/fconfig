@@ -39,6 +39,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.narration.NarratedElementType
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.components.AbstractWidget
+import net.minecraft.client.gui.narration.NarrationTrigger
 import net.minecraft.network.chat.Component
 import org.jetbrains.annotations.ApiStatus.Internal
 import java.util.*
@@ -471,11 +472,11 @@ open class ValidatedCondition<T> internal constructor(delegate: ValidatedField<T
                 super.isHighlighted()
         }
 
-        override fun narrationPriority(): NarratableEntry.NarrationPriority {
+        override fun narrationPriority(narrationTrigger: NarrationTrigger): NarratableEntry.NarrationPriority {
             return if (active)
-                delegateWidget.narrationPriority()
+                delegateWidget.narrationPriority(narrationTrigger)
             else
-                super.narrationPriority()
+                super.narrationPriority(narrationTrigger)
         }
 
      /*   override fun getTooltip(): Tooltip? {

@@ -246,7 +246,7 @@ class PopupWidget
     override fun updateNarration(builder: NarrationElementOutput) {
         builder.add(NarratedElementType.TITLE, message)
         val list: List<NarratableEntry> = this.context.selectables.filter { it.isActive }
-        val selectedElementNarrationData = Screen.findNarratableWidget(list, focusedSelectable)
+        val selectedElementNarrationData = Screen.findNarratableWidget(list, focusedSelectable, builder.narrationTrigger())
         if (selectedElementNarrationData != null) {
             if (selectedElementNarrationData.priority.isTerminal) {
                 focusedSelectable = selectedElementNarrationData.entry

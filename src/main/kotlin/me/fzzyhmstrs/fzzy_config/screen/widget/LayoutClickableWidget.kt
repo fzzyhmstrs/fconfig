@@ -206,7 +206,7 @@ class LayoutClickableWidget(x: Int, y: Int, width: Int, height: Int, private val
     override fun updateWidgetNarration(builder: NarrationElementOutput) {
         narrationAppender.accept(builder)
         val list: List<NarratableEntry> = this.selectables.filter { it.isActive }
-        val selectedElementNarrationData = Screen.findNarratableWidget(list, focusedSelectable)
+        val selectedElementNarrationData = Screen.findNarratableWidget(list, focusedSelectable, builder.narrationTrigger())
         if (selectedElementNarrationData != null) {
             if (selectedElementNarrationData.priority.isTerminal) {
                 focusedSelectable = selectedElementNarrationData.entry
