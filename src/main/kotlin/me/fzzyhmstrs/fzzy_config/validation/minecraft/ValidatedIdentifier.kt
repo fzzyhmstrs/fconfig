@@ -240,7 +240,7 @@ open class ValidatedIdentifier @JvmOverloads constructor(defaultValue: Identifie
         PopupWidget.push(popup)
         PopupWidget.focusElement(popup, textField)
         if (isKb)
-            textField.keyPressed(KeyEvent(key, code, mods))
+            textField.keyPressed(KeyEvent(key, code, mods, false))//TODO(ender) account for repeat?
     }
 
     //////////// IDENTIFIER ///////////////////
