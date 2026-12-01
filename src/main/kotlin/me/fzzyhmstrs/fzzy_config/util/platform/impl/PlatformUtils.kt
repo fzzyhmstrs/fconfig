@@ -105,20 +105,13 @@ internal object PlatformUtils {
 
         dispatcher.register(
             Commands.literal("configure_update")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
-                    Commands.argument("id", StringArgumentType.string())
-                    .then(
-                        Commands.literal("list")
-                        .executes { context ->
-                            SyncedConfigRegistry.listQuarantines { message -> context.source.sendSystemMessage(message) }
-                            1
-                        }
-                    )
+                    Commands.argument("id", StringArgument.string())
                     .then(
                         Commands.literal("inspect")
                         .executes { context ->
-                            val id = StringArgumentType.getString(context, "id")
+                            val id = StringArgument.getString(context, "id")
                             if (id == null) {
                                 context.source.sendFailure("fc.command.error.no_id".translate())
                                 return@executes 0
@@ -130,7 +123,7 @@ internal object PlatformUtils {
                     .then(
                         Commands.literal("accept")
                         .executes { context ->
-                            val id = StringArgumentType.getString(context, "id")
+                            val id = StringArgument.getString(context, "id")
                             if (id == null) {
                                 context.source.sendFailure("fc.command.error.no_id".translate())
                                 return@executes 0
@@ -143,7 +136,7 @@ internal object PlatformUtils {
                     .then(
                         Commands.literal("reject")
                         .executes { context ->
-                            val id = StringArgumentType.getString(context, "id")
+                            val id = StringArgument.getString(context, "id")
                             if (id == null) {
                                 context.source.sendFailure("fc.command.error.no_id".translate())
                                 return@executes 0
