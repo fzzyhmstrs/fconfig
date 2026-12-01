@@ -755,10 +755,10 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
         override fun correctEntry(input: ColorHolder, type: EntryValidator.ValidationType): ValidationResult<ColorHolder> {
             return validateEntry(input, type).bimap { v ->
                 if (v.isError()) {
-                    val newR = Mth.clamp(v.get().r, 0, 255)
-                    val newG = Mth.clamp(v.get().g, 0, 255)
-                    val newB = Mth.clamp(v.get().b, 0, 255)
-                    val newA = if (v.get().alphaMode) Mth.clamp(input.a, 0, 255) else 255
+                    val newR = Math.clamp(v.get().r.toLong(), 0, 255)
+                    val newG = Math.clamp(v.get().g.toLong(), 0, 255)
+                    val newB = Math.clamp(v.get().b.toLong(), 0, 255)
+                    val newA = if (v.get().alphaMode) Math.clamp(input.a.toLong(), 0, 255) else 255
                     val newColorHolder = ColorHolder(newR, newG, newB, newA, v.get().alphaMode)
                     @Suppress("DEPRECATION")
                     ValidationResult.error(newColorHolder, v.getErrorEntry())
@@ -1063,8 +1063,8 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
         }
 
         private fun updateHL(mouseX: Double, mouseY: Double) {
-            val light = Mth.clamp((mouseX - (this.x + 4).toDouble())/52.0, 0.0, 1.0).toFloat()
-            val hue = Mth.clamp((mouseY - (this.y + 4).toDouble())/60.0, 0.0, 1.0).toFloat()
+            val light = Math.clamp((mouseX - (this.x + 4).toDouble())/52.0, 0.0, 1.0).toFloat()
+            val hue = Math.clamp((mouseY - (this.y + 4).toDouble())/60.0, 0.0, 1.0).toFloat()
             mutableColor.updateHSL(hue, mutableColor.s, light)
         }
 
@@ -1091,12 +1091,12 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
         }
 
         private fun incrementH(amount: Float) {
-            val hue = Mth.clamp(mutableColor.h+amount, 0f, 1f)
+            val hue = Math.clamp(mutableColor.h+amount, 0f, 1f)
             mutableColor.updateHSL(hue, mutableColor.s, mutableColor.l)
         }
 
         private fun incrementL(amount: Float) {
-            val light = Mth.clamp(mutableColor.l+amount, 0f, 1f)
+            val light = Math.clamp(mutableColor.l+amount, 0f, 1f)
             mutableColor.updateHSL(mutableColor.h, mutableColor.s, light)
         }
 

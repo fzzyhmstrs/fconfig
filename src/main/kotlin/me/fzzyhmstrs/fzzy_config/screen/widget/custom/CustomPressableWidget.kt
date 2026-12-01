@@ -27,7 +27,6 @@ import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.network.chat.Component
-import net.minecraft.util.Mth
 import org.jetbrains.annotations.ApiStatus.Internal
 
 /**
