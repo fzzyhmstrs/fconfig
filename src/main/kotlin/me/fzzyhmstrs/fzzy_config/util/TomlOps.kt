@@ -233,7 +233,7 @@ class TomlOps: DynamicOps<TomlElement> {
         }
     }
 
-    override fun <U : Any?> convertTo(outOps: DynamicOps<U>, input: TomlElement): U {
+    override fun <U : Any> convertTo(outOps: DynamicOps<U>, input: TomlElement): U {
         if(input is TomlTable) {
             return convertMap(outOps, input)
         }
