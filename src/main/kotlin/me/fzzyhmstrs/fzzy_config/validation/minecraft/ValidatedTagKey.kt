@@ -150,6 +150,6 @@ open class ValidatedTagKey<T: Any> @JvmOverloads constructor(defaultValue: TagKe
         PopupWidget.push(popup)
         PopupWidget.focusElement(popup, textField)
         if (isKeyboard)
-            textField.keyPressed(KeyEvent(keyCode, scanCode, modifiers))
+            textField.keyPressed(KeyEvent(keyCode, scanCode, modifiers, false)) //TODO(ender) account for repeat?
     }
 }

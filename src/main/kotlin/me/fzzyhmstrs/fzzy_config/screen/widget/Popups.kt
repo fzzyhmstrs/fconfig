@@ -31,11 +31,11 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.components.MultiLineTextWidget
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.multiplayer.PlayerInfo
-import net.minecraft.commands.SharedSuggestionProvider
 import net.minecraft.network.chat.ClickEvent
 import net.minecraft.network.chat.HoverEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.ChatFormatting
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.net.URI
 import java.util.*
 import java.util.function.BiFunction
@@ -147,7 +147,7 @@ object Popups {
                     validator,
                     { s -> player = s},
                     { s, cursor, choiceValidator ->
-                        SharedSuggestionProvider.suggest(playerEntries.keys.filter { choiceValidator.validateEntry(it, EntryValidator.ValidationType.STRONG).isValid() }, s.substring(0, cursor).let{ SuggestionsBuilder(it, it.lowercase(
+                        SuggestionContext.suggest(playerEntries.keys.filter { choiceValidator.validateEntry(it, EntryValidator.ValidationType.STRONG).isValid() }, s.substring(0, cursor).let{ SuggestionsBuilder(it, it.lowercase(
                             Locale.ROOT), 0) })
                     }),
                 LayoutWidget.Position.BELOW,

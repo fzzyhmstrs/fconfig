@@ -482,7 +482,7 @@ class ValidationResult<T> private constructor(private val storedVal: T, private 
          * @author fzzyhmstrs
          * @since 0.6.5
          */
-        fun <T> mapDataResult(result: DataResult<T>, fallback: T): ValidationResult<T> {
+        fun <T : Any> mapDataResult(result: DataResult<T>, fallback: T): ValidationResult<T> {
             return result.mapOrElse({ r -> success(r) }, { e ->
                 @Suppress("DEPRECATION")
                 error(fallback, e.message())
@@ -497,7 +497,7 @@ class ValidationResult<T> private constructor(private val storedVal: T, private 
          * @author fzzyhmstrs
          * @since 0.6.5
          */
-        fun <T> mapDataResult(result: DataResult<T>): ValidationResult<T?> {
+        fun <T : Any> mapDataResult(result: DataResult<T>): ValidationResult<T?> {
             return result.mapOrElse({ r -> success(r) }, { e ->
                 @Suppress("DEPRECATION")
                 error(null, e.message())

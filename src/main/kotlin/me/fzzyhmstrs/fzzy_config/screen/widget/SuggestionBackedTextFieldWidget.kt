@@ -84,7 +84,7 @@ class SuggestionBackedTextFieldWidget(
         return super.isValidTest(s)
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
         val testValue = wrappedValue.get()
         if (cachedWrappedValue != testValue || needsUpdating) {
             needsUpdating = false
@@ -96,7 +96,7 @@ class SuggestionBackedTextFieldWidget(
             if (lastChangedTime != 0L && !ongoingChanges())
                 applier.accept(storedValue)
         }
-        super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+        super.extractWidgetRenderState(context)
         if(isValid) {
             if (ongoingChanges())
                 context.drawTex(TextureIds.ENTRY_ONGOING, x + width - 20, y, 20, 20)

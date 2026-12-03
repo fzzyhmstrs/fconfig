@@ -13,6 +13,7 @@ package me.fzzyhmstrs.fzzy_config.util
 import io.netty.buffer.ByteBuf
 import me.fzzyhmstrs.fzzy_config.cast
 import net.minecraft.client.Minecraft
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.ItemLike
@@ -33,6 +34,9 @@ import net.minecraft.util.ARGB
 import java.util.*
 import java.util.function.Predicate
 import net.minecraft.locale.Language
+import net.minecraft.util.CommonColors
+import net.minecraft.world.item.DyeColor
+import net.minecraft.world.item.component.FireworkExplosion
 
 object PortingUtils {
 
@@ -125,6 +129,12 @@ object PortingUtils {
     fun langKeyExists(key:String): Boolean {
         return Language.getInstance().has(key)
     }
+
+    val DyeColor.textureDiffuseColor get() = CommonColors.TEXTURE_TINT_COLORS.pick(this)
+
+    val DyeColor.textColor get() = AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(this)
+
+    val DyeColor.fireworkColor get() = FireworkExplosion.DEFAULT_COLOR_TINTS.pick(this)
 
     object Codecs {
 

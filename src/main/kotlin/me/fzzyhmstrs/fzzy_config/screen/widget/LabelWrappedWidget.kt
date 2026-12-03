@@ -20,8 +20,8 @@ import net.minecraft.client.gui.navigation.FocusNavigationEvent
 import net.minecraft.client.gui.ComponentPath
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.narration.NarratedElementType
-import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.gui.components.AbstractWidget
+import net.minecraft.client.gui.narration.NarrationTrigger
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.network.chat.Component
@@ -41,8 +41,8 @@ import net.minecraft.network.chat.Component
 class LabelWrappedWidget(private val child: AbstractWidget, private val label: Component, private val showLabel: Boolean = true)
     : AbstractWidget(child.x, child.y, child.width, child.height, label), TooltipChild {
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        child.extractRenderState(context, mouseX, mouseY, delta)
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        child.extractRenderState(context)
         if (showLabel) {
             context.text(Minecraft.getInstance().font, label.visualOrderText, x, y + getHeight() - 9, -1)
         }
@@ -84,12 +84,12 @@ class LabelWrappedWidget(private val child: AbstractWidget, private val label: C
         return child.isHovered
     }
 
-    override fun isHoveredOrFocused(): Boolean {
-        return child.isHoveredOrFocused
+    override fun isHighlighted(): Boolean {
+        return child.isHighlighted
     }
 
-    override fun narrationPriority(): NarratableEntry.NarrationPriority {
-        return child.narrationPriority()
+    override fun narrationPriority(narrationTrigger: NarrationTrigger): NarratableEntry.NarrationPriority {
+        return child.narrationPriority(narrationTrigger)
     }
 
     override fun isMouseOver(mouseX: Double, mouseY: Double): Boolean {

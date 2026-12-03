@@ -84,7 +84,10 @@ open class PopupWidgetScreen(title: Component) : Screen(title), PopupParentEleme
      * Marked final to preserve proper popup ordering and rendering
      * @since 0.6.0
      */
-    final override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    final override fun extractRenderState(context: GuiGraphicsExtractor) {
+        val mouseX = context.mouseX()
+        val mouseY = context.mouseY()
+        val delta = context.partialTicks()
         hoveredElement = if (popupWidgets.isNotEmpty()) null else children().firstOrNull { it.isMouseOver(mouseX.toDouble(), mouseY.toDouble()) }
         preRender(context, mouseX, mouseY, delta)
         renderContents(context, mouseX, mouseY, delta)
@@ -98,9 +101,9 @@ open class PopupWidgetScreen(title: Component) : Screen(title), PopupParentEleme
      */
     open fun renderContents(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         if (popupWidgets.isEmpty())
-            super.extractRenderState(context, mouseX, mouseY, delta)
+            super.extractRenderState(context)
         else
-            super.extractRenderState(context, 0, 0, delta)
+            context.extractWithoutMouse { super.extractRenderState(context) }
     }
 
     @Deprecated("Only for 1.21.6+")

@@ -100,7 +100,7 @@ open class ValidationBackedNumberFieldWidget<T: Number>(
         return System.currentTimeMillis() - lastChangedTime <= 350L
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
         val testValue = wrappedValue.get()
         if (cachedWrappedValue != testValue) {
             this.storedValue = testValue
@@ -113,7 +113,7 @@ open class ValidationBackedNumberFieldWidget<T: Number>(
                 applier.accept(storedValue)
             }
         }
-        super.extractWidgetRenderState(context, mouseX, mouseY, delta)
+        super.extractWidgetRenderState(context)
         if (renderStatus) {
             val id = if (isValid) {
                 if (ongoingChanges())

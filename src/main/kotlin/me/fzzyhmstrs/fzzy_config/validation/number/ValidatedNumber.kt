@@ -256,7 +256,7 @@ sealed class ValidatedNumber<T>(defaultValue: T, protected val minValue: T, prot
         layout.add(
             "up",
             CustomButtonWidget.builder("fc.button.up".translate()) {
-                val n = this.convert(Mth.clamp(this.get().toDouble() + increment, this.minValue.toDouble(), this.maxValue.toDouble())).get()
+                val n = this.convert(Math.clamp(this.get().toDouble() + increment, this.minValue.toDouble(), this.maxValue.toDouble())).get()
                 this.setAndUpdate(n) }
                 .noMessage()
                 .narrationAppender { builder -> numberWidget.appendValueNarrations(builder) }
@@ -270,7 +270,7 @@ sealed class ValidatedNumber<T>(defaultValue: T, protected val minValue: T, prot
         layout.add(
             "down",
             CustomButtonWidget.builder("fc.button.down".translate()) {
-                val n = this.convert(Mth.clamp(this.get().toDouble() - increment, this.minValue.toDouble(), this.maxValue.toDouble())).get()
+                val n = this.convert(Math.clamp(this.get().toDouble() - increment, this.minValue.toDouble(), this.maxValue.toDouble())).get()
                 this.setAndUpdate(n) }
                 .noMessage()
                 .size(11, 10)
@@ -359,7 +359,7 @@ sealed class ValidatedNumber<T>(defaultValue: T, protected val minValue: T, prot
                 HANDLE_TEXTURE
         }
 
-        override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
             val testValue = wrappedValue.get()
             if (cachedWrappedValue != testValue) {
                 this.value = testValue
@@ -400,7 +400,7 @@ sealed class ValidatedNumber<T>(defaultValue: T, protected val minValue: T, prot
             val bl = event.isLeft()
             if (bl || event.isRight()) {
                 val f = if (bl) -increment else increment
-                val ff = Mth.clamp(value.toDouble() + f, minValue.toDouble(), maxValue.toDouble())
+                val ff = Math.clamp(value.toDouble() + f, minValue.toDouble(), maxValue.toDouble())
                 this.setValue(ff)
                 this.isValid = validator.validateEntry(this.value, EntryValidator.ValidationType.STRONG).isValid()
                 if(isChanged() && isValid) {

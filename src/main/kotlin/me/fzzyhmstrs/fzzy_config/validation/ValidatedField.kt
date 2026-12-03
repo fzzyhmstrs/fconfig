@@ -805,7 +805,10 @@ abstract class ValidatedField<T>(protected open var storedValue: T, protected va
      * @author fzzyhmstrs
      * @since 0.5.0
      */
-    fun codec(): Codec<T> {
+    //TODO(ender) With 26.4 "datafixerupper" got a major version change which has changed codecs in some ways.
+    // This is a quick hack to make the game bootable. The 'T' generic needs an upper bound of 'Any' to properly fix this.
+    // But that had cascading consequences across the types of the whole codebase so I have stuck with this fix for now.
+    fun codec(): Codec<Any> {
         return Codec.STRING.flatXmap(
             { str ->
                 val result = ConfigApiImpl.deserializeEntry(this.instanceEntry(), str, "Field Codec", ConfigApiImpl.IGNORE_NON_SYNC)
@@ -815,7 +818,7 @@ abstract class ValidatedField<T>(protected open var storedValue: T, protected va
                         "Deserialization failed, with errors: ${result.getError()}"
                     }
                 else
-                    DataResult.success(result.get())
+                    DataResult.success(result.get() as Any)
             },
             { t ->
                 val serializer = this.instanceEntry()

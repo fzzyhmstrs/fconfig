@@ -246,7 +246,7 @@ open class ValidatedTriState @JvmOverloads constructor(defaultValue: TriState, p
 
         override fun renderBackground(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {
             choiceSelected = state == this@ValidatedTriState.get()
-            context.drawNineSlice(textures.get(choiceSelected, this.isHoveredOrFocused), x, y, width, height, this.alpha)
+            context.drawNineSlice(textures.get(choiceSelected, this.isHighlighted), x, y, width, height, this.alpha)
         }
 
         override fun renderCustom(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {

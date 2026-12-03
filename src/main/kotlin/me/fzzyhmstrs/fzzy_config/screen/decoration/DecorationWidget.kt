@@ -36,8 +36,8 @@ class DecorationWidget @JvmOverloads constructor(private var decoration: Decorat
         return if (decoration == null) 0 else 20
     }
 
-    override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        decoration?.renderDecoration(context, x + offsetX, y + offsetY, delta, enabled = true, selected = false)
+    override fun extractRenderState(context: GuiGraphicsExtractor) {
+        decoration?.renderDecoration(context, x + offsetX, y + offsetY, context.partialTicks(), enabled = true, selected = false)
     }
 
     /**

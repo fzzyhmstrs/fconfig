@@ -27,7 +27,6 @@ import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.network.chat.Component
-import net.minecraft.util.Mth
 import org.jetbrains.annotations.ApiStatus.Internal
 
 /**
@@ -84,12 +83,12 @@ open class CustomPressableWidget(x: Int, y: Int, width: Int, height: Int, messag
      * @since 0.6.0
      */
     open fun renderBackground(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {
-        context.drawNineSlice(textures.get(active, this.isHoveredOrFocused), x, y, width, height, this.alpha)
+        context.drawNineSlice(textures.get(active, this.isHighlighted), x, y, width, height, this.alpha)
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        renderBackground(context, x, y, width, height, mouseX, mouseY, delta)
-        renderCustom(context, x, y, width, height, mouseX, mouseY, delta)
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        renderBackground(context, x, y, width, height, context.mouseX(), context.mouseY(), context.partialTicks())
+        renderCustom(context, x, y, width, height, context.mouseX(), context.mouseY(), context.partialTicks())
     }
 
     /**
