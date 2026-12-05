@@ -299,6 +299,9 @@ interface CustomWidget {
         fun modifiers(): Int {
             return input.modifiers
         }
+        fun repeat(): Boolean {
+            return input.repeat
+        }
 
         fun isEnterOrSpace(): Boolean {
             return this.key() == InputConstants.KEY_RETURN || (this.key() == InputConstants.KEY_SPACE) || (this.key() == InputConstants.KEY_NUMPADENTER)
@@ -320,7 +323,7 @@ interface CustomWidget {
             return if (widget is CustomWidget) {
                 widget.onKey(this)
             } else {
-                widget?.keyPressed(KeyEvent(key(), scancode(), modifiers()))
+                widget?.keyPressed(KeyEvent(key(), scancode(), modifiers(), repeat()))
             }
         }
 
@@ -332,7 +335,7 @@ interface CustomWidget {
             return if (widget is CustomWidget) {
                 widget.onKeyRelease(this)
             } else {
-                widget?.keyReleased(KeyEvent(key(), scancode(), modifiers()))
+                widget?.keyReleased(KeyEvent(key(), scancode(), modifiers(), repeat()))
             }
         }
     }

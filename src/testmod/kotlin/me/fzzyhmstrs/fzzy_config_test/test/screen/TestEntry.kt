@@ -42,7 +42,7 @@ class TestEntry(parentElement: DynamicListWidget, scope: String, group: Int, ind
             delta: Float
         ) {
             button.setPosition(x + width - 75, y + 2)
-            button.extractRenderState(context, mouseX, mouseY, delta)
+            button.extractRenderState(context)
             context.text(Minecraft.getInstance().font, "Test Entry".lit(), x + 2, y + 6, 0xFFFFFF, true)
         }
 

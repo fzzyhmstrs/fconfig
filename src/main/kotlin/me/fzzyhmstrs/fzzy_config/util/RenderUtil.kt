@@ -10,10 +10,8 @@
 
 package me.fzzyhmstrs.fzzy_config.util
 
-import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.rendertype.RenderType
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.resources.Identifier
 
 /**
@@ -34,7 +32,7 @@ object RenderUtil {
      * @since 0.2.0
      */
     fun GuiGraphicsExtractor.drawTex(id: Identifier, x: Int, y: Int, width: Int, height: Int) {
-        this.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, width, height)
+        this.blitSprite(GuiPipeline.TEXTURED, id, x, y, width, height)
     }
 
     /**
@@ -48,7 +46,7 @@ object RenderUtil {
      * @since 0.2.0
      */
     fun GuiGraphicsExtractor.drawTexOverlay(id: Identifier, x: Int, y: Int, width: Int, height: Int) {
-        this.blitSprite(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA, id, x, y, width, height)
+        this.blitSprite(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA, id, x, y, width, height)
     }
 
     /**
@@ -63,7 +61,7 @@ object RenderUtil {
      * @since 0.2.0
      */
     fun GuiGraphicsExtractor.drawTex(id: Identifier, x: Int, y: Int, width: Int, height: Int, color: Int) {
-        this.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, width, height, color)
+        this.blitSprite(GuiPipeline.TEXTURED, id, x, y, width, height, color)
     }
 
     /**
@@ -78,7 +76,7 @@ object RenderUtil {
      * @since 0.6.8
      */
     fun GuiGraphicsExtractor.drawTexOverlay(id: Identifier, x: Int, y: Int, width: Int, height: Int, color: Int) {
-        this.blitSprite(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA, id, x, y, width, height, color)
+        this.blitSprite(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA, id, x, y, width, height, color)
     }
 
     /**
@@ -93,7 +91,7 @@ object RenderUtil {
      * @since 0.2.0
      */
     fun GuiGraphicsExtractor.drawTex(id: Identifier, x: Int, y: Int, width: Int, height: Int, alpha: Float) {
-        this.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, width, height, PortingUtils.getWhite(alpha))
+        this.blitSprite(GuiPipeline.TEXTURED, id, x, y, width, height, PortingUtils.getWhite(alpha))
     }
 
     /**
@@ -108,7 +106,7 @@ object RenderUtil {
      * @since 0.6.8
      */
     fun GuiGraphicsExtractor.drawTexOverlay(id: Identifier, x: Int, y: Int, width: Int, height: Int, alpha: Float) {
-        this.blitSprite(RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA, id, x, y, width, height, PortingUtils.getWhite(alpha))
+        this.blitSprite(GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA, id, x, y, width, height, PortingUtils.getWhite(alpha))
     }
 
     /**
@@ -192,7 +190,7 @@ object RenderUtil {
      * @since 0.6.0
      */
     fun GuiGraphicsExtractor.drawTex(id: Identifier, x: Int, y: Int, u: Float, v: Float, width: Int, height: Int, texWidth: Int, texHeight: Int) {
-        this.blit(RenderPipelines.GUI_TEXTURED, id, x, y, u, v, width, height, texWidth, texHeight)
+        this.blit(GuiPipeline.TEXTURED, id, x, y, u, v, width, height, texWidth, texHeight)
     }
 
     /**

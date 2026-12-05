@@ -44,9 +44,9 @@ abstract class CustomTextWidget(x: Int, y: Int, width: Int, height: Int, message
 
     open fun renderCustom(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, deltaTicks: Float) {}
 
-    final override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, deltaTicks: Float) {
-        renderCustom(context, mouseX, mouseY, deltaTicks)
-        super.extractWidgetRenderState(context, mouseX, mouseY, deltaTicks)
+    final override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        renderCustom(context, context.mouseX(), context.mouseY(), context.partialTicks())
+        super.extractWidgetRenderState(context)
     }
 
     open fun onPress(event: CustomWidget.MouseEvent): Boolean {

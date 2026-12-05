@@ -51,7 +51,6 @@ import net.minecraft.core.RegistrySetBuilder
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.resources.Identifier
-import net.minecraft.util.Mth
 import net.peanuuutz.tomlkt.*
 import java.io.BufferedReader
 import java.io.File
@@ -1274,7 +1273,7 @@ internal object ConfigApiImpl {
         when (thing) {
             is Int -> {
                 val restriction = property.findAnnotation<ValidatedInt.Restrict>() ?: return thing
-                return Mth.clamp(thing, restriction.min, restriction.max)
+                return Math.clamp(thing.toLong(), restriction.min, restriction.max)
             }
             is Byte -> {
                 val restriction = property.findAnnotation<ValidatedByte.Restrict>() ?: return thing
@@ -1286,15 +1285,15 @@ internal object ConfigApiImpl {
             }
             is Long -> {
                 val restriction = property.findAnnotation<ValidatedLong.Restrict>() ?: return thing
-                return Mth.clamp(thing, restriction.min, restriction.max)
+                return Math.clamp(thing, restriction.min, restriction.max)
             }
             is Double -> {
                 val restriction = property.findAnnotation<ValidatedDouble.Restrict>() ?: return thing
-                return Mth.clamp(thing, restriction.min, restriction.max)
+                return Math.clamp(thing, restriction.min, restriction.max)
             }
             is Float -> {
                 val restriction = property.findAnnotation<ValidatedFloat.Restrict>() ?: return thing
-                return Mth.clamp(thing, restriction.min, restriction.max)
+                return Math.clamp(thing, restriction.min, restriction.max)
             }
             else -> return thing
         }

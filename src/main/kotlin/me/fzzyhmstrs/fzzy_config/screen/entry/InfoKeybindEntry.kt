@@ -77,11 +77,11 @@ internal class InfoKeybindEntry(parentElement: DynamicListWidget, index: Int, sc
 
     override fun renderEntry(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, hovered: Boolean, focused: Boolean, delta: Float) {
         restore.setPosition(x + width - 20, y)
-        restore.extractRenderState(context, mouseX, mouseY, delta)
+        restore.extractRenderState(context)
         widget.setPosition(x + width - 125, y)
-        widget.extractRenderState(context, mouseX, mouseY, delta)
+        widget.extractRenderState(context)
         description.setRectangle(width - 130, 0, x, y + 10)
-        description.extractRenderState(context, mouseX, mouseY, delta)
+        description.extractRenderState(context)
         context.text(Minecraft.getInstance().font, this.texts.name, x, y, if (hovered || focused) -171 else -1)
     }
 

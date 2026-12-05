@@ -28,6 +28,9 @@ import me.fzzyhmstrs.fzzy_config.util.FcText.capital
 import me.fzzyhmstrs.fzzy_config.util.FcText.lit
 import me.fzzyhmstrs.fzzy_config.util.FcText.translate
 import me.fzzyhmstrs.fzzy_config.util.PortingUtils
+import me.fzzyhmstrs.fzzy_config.util.PortingUtils.fireworkColor
+import me.fzzyhmstrs.fzzy_config.util.PortingUtils.textColor
+import me.fzzyhmstrs.fzzy_config.util.PortingUtils.textureDiffuseColor
 import me.fzzyhmstrs.fzzy_config.util.RenderUtil.drawTex
 import me.fzzyhmstrs.fzzy_config.util.ValidationResult
 import me.fzzyhmstrs.fzzy_config.util.ValidationResult.Companion.bimap
@@ -755,10 +758,10 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
         override fun correctEntry(input: ColorHolder, type: EntryValidator.ValidationType): ValidationResult<ColorHolder> {
             return validateEntry(input, type).bimap { v ->
                 if (v.isError()) {
-                    val newR = Mth.clamp(v.get().r, 0, 255)
-                    val newG = Mth.clamp(v.get().g, 0, 255)
-                    val newB = Mth.clamp(v.get().b, 0, 255)
-                    val newA = if (v.get().alphaMode) Mth.clamp(input.a, 0, 255) else 255
+                    val newR = Math.clamp(v.get().r.toLong(), 0, 255)
+                    val newG = Math.clamp(v.get().g.toLong(), 0, 255)
+                    val newB = Math.clamp(v.get().b.toLong(), 0, 255)
+                    val newA = if (v.get().alphaMode) Math.clamp(input.a.toLong(), 0, 255) else 255
                     val newColorHolder = ColorHolder(newR, newG, newB, newA, v.get().alphaMode)
                     @Suppress("DEPRECATION")
                     ValidationResult.error(newColorHolder, v.getErrorEntry())
@@ -1007,7 +1010,7 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
 
         override fun renderBackground(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, delta: Float) {
             context.fill(x + 1, y + 1, x + 11, y + 11, preset.color)
-            context.drawTex(textures.get(true, this.isHoveredOrFocused), x, y, 16, 16, this.alpha)
+            context.drawTex(textures.get(true, this.isHighlighted), x, y, 16, 16, this.alpha)
         }
     }
 
@@ -1031,8 +1034,8 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
             return message.copy()
         }
 
-        override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-            context.drawTex(if (isHoveredOrFocused) BORDER_HIGHLIGHTED else BORDER, x, y, getWidth(), getHeight())
+        override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+            context.drawTex(if (isHighlighted) BORDER_HIGHLIGHTED else BORDER, x, y, getWidth(), getHeight())
             if (mutableColor.s == 1f) {
                 context.drawTex(CENTER, x+4, y+4, 52, 60, (mutableColor.a / 255f))
             } else {
@@ -1057,13 +1060,13 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
 
         override fun onMouseRelease(event: CustomWidget.MouseEvent): Boolean {
             if (mouseHasBeenClicked)
-                Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f))
+                Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK))
             return true
         }
 
         private fun updateHL(mouseX: Double, mouseY: Double) {
-            val light = Mth.clamp((mouseX - (this.x + 4).toDouble())/52.0, 0.0, 1.0).toFloat()
-            val hue = Mth.clamp((mouseY - (this.y + 4).toDouble())/60.0, 0.0, 1.0).toFloat()
+            val light = Math.clamp((mouseX - (this.x + 4).toDouble())/52.0, 0.0, 1.0).toFloat()
+            val hue = Math.clamp((mouseY - (this.y + 4).toDouble())/60.0, 0.0, 1.0).toFloat()
             mutableColor.updateHSL(hue, mutableColor.s, light)
         }
 
@@ -1090,12 +1093,12 @@ open class ValidatedColor: ValidatedField<ColorHolder>, EntryOpener {
         }
 
         private fun incrementH(amount: Float) {
-            val hue = Mth.clamp(mutableColor.h+amount, 0f, 1f)
+            val hue = Math.clamp(mutableColor.h+amount, 0f, 1f)
             mutableColor.updateHSL(hue, mutableColor.s, mutableColor.l)
         }
 
         private fun incrementL(amount: Float) {
-            val light = Mth.clamp(mutableColor.l+amount, 0f, 1f)
+            val light = Math.clamp(mutableColor.l+amount, 0f, 1f)
             mutableColor.updateHSL(mutableColor.h, mutableColor.s, light)
         }
 

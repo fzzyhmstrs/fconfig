@@ -26,7 +26,6 @@ import net.minecraft.client.sounds.SoundManager
 import net.minecraft.network.chat.MutableComponent
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
-import net.minecraft.util.Mth
 import java.util.function.Consumer
 import java.util.function.Supplier
 
@@ -72,7 +71,7 @@ class VerticalSliderWidget(private val wrappedValue: Supplier<Double>, x: Int, y
             HANDLE
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
         if (wrappedValue.get() != value) {
             value = wrappedValue.get()
         }
@@ -132,7 +131,7 @@ class VerticalSliderWidget(private val wrappedValue: Supplier<Double>, x: Int, y
 
     private fun setValue(value: Double) {
         val d = this.value
-        this.value = Mth.clamp(value, 0.0, 1.0)
+        this.value = Math.clamp(value, 0.0, 1.0)
         if (d != this.value) {
             valueApplier.accept(this.value)
         }

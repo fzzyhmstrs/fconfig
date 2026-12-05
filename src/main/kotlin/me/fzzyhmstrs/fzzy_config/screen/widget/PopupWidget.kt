@@ -134,9 +134,9 @@ class PopupWidget
         return context.blurBackground
     }
 
-    override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractRenderState(context: GuiGraphicsExtractor) {
         if (this.context.blurBackground) {
-            renderBlur(context, x.toFloat(), y.toFloat(), delta)
+            renderBlur(context, x.toFloat(), y.toFloat(), context.partialTicks())
         }
         if (this.context.drawAreas.isEmpty()) {
             context.drawNineSlice(this.context.background, x, y, width, height)
@@ -146,7 +146,7 @@ class PopupWidget
             }
         }
         for (drawable in this.context.drawables) {
-            drawable.extractRenderState(context, mouseX, mouseY, delta)
+            drawable.extractRenderState(context)
         }
     }
 
@@ -246,7 +246,7 @@ class PopupWidget
     override fun updateNarration(builder: NarrationElementOutput) {
         builder.add(NarratedElementType.TITLE, message)
         val list: List<NarratableEntry> = this.context.selectables.filter { it.isActive }
-        val selectedElementNarrationData = Screen.findNarratableWidget(list, focusedSelectable)
+        val selectedElementNarrationData = Screen.findNarratableWidget(list, focusedSelectable, builder.narrationTrigger())
         if (selectedElementNarrationData != null) {
             if (selectedElementNarrationData.priority.isTerminal) {
                 focusedSelectable = selectedElementNarrationData.entry

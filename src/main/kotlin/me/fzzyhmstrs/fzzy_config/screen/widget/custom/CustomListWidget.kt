@@ -169,14 +169,16 @@ abstract class CustomListWidget<E: CustomListWidget.Entry<*>>(protected val clie
         return selectableEntries()
     }
 
-    override fun extractWidgetRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+    override fun extractWidgetRenderState(context: GuiGraphicsExtractor) {
+        val mouseX = context.mouseX()
+        val mouseY = context.mouseY()
         this.hoveredElement = if (isMouseOver(mouseX.toDouble(), mouseY.toDouble()))
             inFrameEntries().firstOrNull { it.isMouseOver(mouseX.toDouble(), mouseY.toDouble()) }
         else
             null
         context.enableScissor(this.x, this.y, this.right, this.bottom)
         for (entry in inFrameEntries()) {
-            entry.render(context, mouseX, mouseY, delta)
+            entry.render(context, mouseX, mouseY, context.partialTicks())
         }
 
         //context.disableScissor()
@@ -430,10 +432,10 @@ abstract class CustomListWidget<E: CustomListWidget.Entry<*>>(protected val clie
         if (event.x() >= (right - scrollWidth) && (event.x() < right)) {
             dragging = true
             if (scrollButtonType.get().mouseOverUp(event.y(), y, bottom)) {
-                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f))
+                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK))
                 return handleScrollByBar(50)
             } else if (scrollButtonType.get().mouseOverDown(event.y(), y, bottom)) {
-                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f))
+                client.soundManager.play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK))
                 return handleScrollByBar(-50)
             } else {
                 val jump = jumpScrollBarToMouse(event.y(), event.button())

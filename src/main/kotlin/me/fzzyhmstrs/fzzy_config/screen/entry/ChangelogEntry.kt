@@ -52,7 +52,7 @@ internal class ChangelogEntry(parentElement: DynamicListWidget, changes: String,
 
     override fun renderEntry(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, hovered: Boolean, focused: Boolean, delta: Float) {
         widget.setPosition(x, y)
-        widget.extractRenderState(context, mouseX, mouseY, delta)
+        widget.extractRenderState(context)
     }
 
     override fun renderBorder(context: GuiGraphicsExtractor, x: Int, y: Int, width: Int, height: Int, mouseX: Int, mouseY: Int, hovered: Boolean, focused: Boolean, delta: Float) {

@@ -142,17 +142,11 @@ internal class ListListWidget<T>(entryList: List<me.fzzyhmstrs.fzzy_config.entry
             return super.mouseReleased(click)
         }
 
-        override fun extractContent(
-            context: GuiGraphicsExtractor,
-            mouseX: Int,
-            mouseY: Int,
-            hovered: Boolean,
-            tickDelta: Float
-        ) {
+        override fun extractContent(context: GuiGraphicsExtractor, hovered: Boolean) {
             entryWidget.setPosition(x, y)
-            entryWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            entryWidget.extractRenderState(context)
             deleteWidget.setPosition(x+114, y)
-            deleteWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            deleteWidget.extractRenderState(context)
         }
     }
 
@@ -181,15 +175,9 @@ internal class ListListWidget<T>(entryList: List<me.fzzyhmstrs.fzzy_config.entry
             return mutableListOf(addWidget)
         }
 
-        override fun extractContent(
-            context: GuiGraphicsExtractor,
-            mouseX: Int,
-            mouseY: Int,
-            hovered: Boolean,
-            tickDelta: Float
-        ) {
+        override fun extractContent(context: GuiGraphicsExtractor, hovered: Boolean) {
             addWidget.setPosition(x+114, y)
-            addWidget.extractRenderState(context, mouseX, mouseY, tickDelta)
+            addWidget.extractRenderState(context)
         }
     }
 

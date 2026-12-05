@@ -19,9 +19,11 @@ import net.fabricmc.api.EnvType
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.loader.api.metadata.CustomValue
-import net.minecraft.world.entity.player.Player
-import net.minecraft.commands.Commands
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.Commands
+import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.world.entity.player.Player
 import java.io.File
 
 internal object PlatformUtils {
@@ -85,13 +87,13 @@ internal object PlatformUtils {
 
         dispatcher.register(
             Commands.literal("configure_update")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                 .then(
-                    Commands.argument("id", StringArgumentType.string())
+                    Commands.argument("id", StringArgument.string())
                     .then(
                         Commands.literal("inspect")
                         .executes { context ->
-                            val id = StringArgumentType.getString(context, "id")
+                            val id = StringArgument.getString(context, "id")
                             if (id == null) {
                                 context.source.sendFailure("fc.command.error.no_id".translate())
                                 return@executes 0
@@ -103,7 +105,7 @@ internal object PlatformUtils {
                     .then(
                         Commands.literal("accept")
                         .executes { context ->
-                            val id = StringArgumentType.getString(context, "id")
+                            val id = StringArgument.getString(context, "id")
                             if (id == null) {
                                 context.source.sendFailure("fc.command.error.no_id".translate())
                                 return@executes 0
@@ -116,7 +118,7 @@ internal object PlatformUtils {
                     .then(
                         Commands.literal("reject")
                         .executes { context ->
-                            val id = StringArgumentType.getString(context, "id")
+                            val id = StringArgument.getString(context, "id")
                             if (id == null) {
                                 context.source.sendFailure("fc.command.error.no_id".translate())
                                 return@executes 0
