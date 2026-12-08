@@ -803,11 +803,12 @@ abstract class ValidatedField<T>(protected open var storedValue: T, protected va
      * For example, if you have a double with a validity range 0.0 to 1.0, this will de/serialize the double using the Codec, and enforce the valid range.
      * @return [Codec]&lt;[T]&gt; - Codec of type T backed by this validation.
      * @author fzzyhmstrs
-     * @since 0.5.0
+     * @since 0.5.0, scheduled for migration to a extension function 0.8.0
      */
     //TODO(ender) With 26.4 "datafixerupper" got a major version change which has changed codecs in some ways.
     // This is a quick hack to make the game bootable. The 'T' generic needs an upper bound of 'Any' to properly fix this.
     // But that had cascading consequences across the types of the whole codebase so I have stuck with this fix for now.
+    @Deprecated("Scheduled for migration 0.8.0. Codec requires an upper bound now.")
     fun codec(): Codec<Any> {
         return Codec.STRING.flatXmap(
             { str ->
